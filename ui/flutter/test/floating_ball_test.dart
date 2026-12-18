@@ -1,5 +1,11 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gopeed/api/model/downloader_config.dart';
+import 'package:gopeed/app/application/app_runtime_controller.dart';
+import 'package:gopeed/core/common/api_server_state.dart';
+import 'package:gopeed/core/common/start_config.dart';
 import 'package:gopeed/features/floating_ball/application/floating_ball.dart';
 import 'package:gopeed/features/tasks/application/tasks_controller.dart';
 import 'package:gopeed/features/tasks/domain/task_record.dart';
@@ -29,7 +35,69 @@ TaskRecord task(
   members: members,
 );
 
+class _Runtime extends AppRuntimeController {
+  @override
+  Future<AppRuntimeState> build() async => config(true);
+  AppRuntimeState config(bool enabled) => AppRuntimeState(
+    startConfig: StartConfig(),
+    apiServerState: ApiServerState.fromJson({}),
+    downloaderConfig: DownloaderConfig()..extra.floatingDownloadBall = enabled,
+  );
+  void disable() => state = AsyncData(config(false));
+}
+
+class _Tasks extends TasksController {
+  @override
+  Future<TasksState> build() async => TasksState(tasks: [task('a')]);
+  void emit(TaskStatus status) => state = AsyncData(TasksState(tasks: [task('a', status: status)]));
+}
+
 void main() {
+  testWidgets('Windows channel cancels stale completion timers, hides on pause and disable', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    final runtime = _Runtime();
+    final tasks = _Tasks();
+    final container = ProviderContainer(
+      overrides: [
+        appRuntimeControllerProvider.overrideWith(() => runtime),
+        tasksControllerProvider.overrideWith(() => tasks),
+      ],
+    );
+    const channel = MethodChannel('gopeed/floating_ball');
+    final calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+    try {
+      await container.read(appRuntimeControllerProvider.future);
+      await container.read(tasksControllerProvider.future);
+      container.listen(floatingBallProvider, (_, _) {});
+      expect(calls.last.method, 'show');
+      tasks.emit(TaskStatus.paused);
+      expect(calls.last.method, 'hide');
+      tasks.emit(TaskStatus.downloading);
+      tasks.emit(TaskStatus.completed);
+      expect((calls.last.arguments as List).first, 100);
+      await tester.pump(const Duration(seconds: 1));
+      tasks.emit(TaskStatus.completed);
+      expect(calls.last.method, 'show');
+      await tester.pump(const Duration(seconds: 2));
+      expect(calls.last.method, 'hide');
+      tasks.emit(TaskStatus.downloading);
+      tasks.emit(TaskStatus.completed);
+      tasks.emit(TaskStatus.downloading);
+      await tester.pump(const Duration(seconds: 3));
+      expect(calls.last.method, 'show');
+      runtime.disable();
+      container.read(floatingBallProvider);
+      expect(calls.last.method, 'hide');
+    } finally {
+      container.dispose();
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
   late BallTracker tracker;
   setUp(() => tracker = BallTracker());
   BallSnapshot? update(List<TaskRecord> tasks) => tracker.update(TasksState(tasks: tasks));
