@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Не удалось открыть окно хода загрузки",
   "cancelDownload": "Отменить загрузку",
+  "floatingDownloadBall": "Плавающий индикатор загрузки",
   "downloadProgressWindow": "Окно хода загрузки",
   "downloadProgressWindowDescription": "Автоматически открывать окно прогресса только для загрузок, перехваченных из браузера. Закрытие окна не останавливает загрузку.",
   "@@locale": "ru",

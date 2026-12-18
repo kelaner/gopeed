@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Tidak dapat membuka jendela progres unduhan",
   "cancelDownload": "Batalkan unduhan",
+  "floatingDownloadBall": "Bola unduhan mengambang",
   "downloadProgressWindow": "Jendela progres unduhan",
   "downloadProgressWindowDescription": "Buka jendela progres secara otomatis hanya untuk unduhan yang ditangkap dari browser. Menutupnya tidak menghentikan unduhan.",
   "@@locale": "id",

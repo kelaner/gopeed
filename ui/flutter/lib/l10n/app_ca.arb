@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "No s’ha pogut obrir la finestra de progrés de la baixada",
   "cancelDownload": "Cancel·la la baixada",
+  "floatingDownloadBall": "Esfera flotant de baixades",
   "downloadProgressWindow": "Finestra de progrés de la baixada",
   "downloadProgressWindowDescription": "Obre automàticament una finestra de progrés només per a les baixades capturades del navegador. Tancar-la no atura la baixada.",
   "@@locale": "ca",

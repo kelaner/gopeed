@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Impossibile aprire la finestra di avanzamento del download",
   "cancelDownload": "Annulla download",
+  "floatingDownloadBall": "Sfera mobile dei download",
   "downloadProgressWindow": "Finestra di avanzamento del download",
   "downloadProgressWindowDescription": "Apri automaticamente una finestra di avanzamento solo per i download acquisiti dal browser. Chiuderla non interrompe il download.",
   "@@locale": "it",

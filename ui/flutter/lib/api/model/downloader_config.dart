@@ -217,6 +217,7 @@ class ExtraConfig {
   bool notifyWhenNewVersion;
   bool desktopNotification;
   bool showDownloadProgressWindow;
+  bool floatingDownloadBall;
   bool backgroundLocationKeepAlive;
   bool backgroundContinuedProcessing;
   WindowStateConfig windowState;
@@ -238,6 +239,7 @@ class ExtraConfig {
     this.notifyWhenNewVersion = true,
     this.desktopNotification = true,
     this.showDownloadProgressWindow = true,
+    this.floatingDownloadBall = false,
     this.backgroundLocationKeepAlive = false,
     this.backgroundContinuedProcessing = false,
     WindowStateConfig? windowState,

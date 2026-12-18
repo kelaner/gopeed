@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Nepodarilo sa otvoriť okno priebehu sťahovania",
   "cancelDownload": "Zrušiť sťahovanie",
+  "floatingDownloadBall": "Plávajúci indikátor sťahovania",
   "downloadProgressWindow": "Okno priebehu sťahovania",
   "downloadProgressWindowDescription": "Automaticky otvoriť okno priebehu iba pre sťahovania zachytené z prehliadača. Zatvorenie okna nezastaví sťahovanie.",
   "@@locale": "sk",

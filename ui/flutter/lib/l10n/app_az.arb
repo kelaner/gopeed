@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Endirmə gedişi pəncərəsini açmaq mümkün olmadı",
   "cancelDownload": "Endirməni ləğv et",
+  "floatingDownloadBall": "Üzən endirmə kürəsi",
   "downloadProgressWindow": "Endirmə gedişatı pəncərəsi",
   "downloadProgressWindowDescription": "Yalnız brauzerdən tutulan endirmələr üçün gedişat pəncərəsini avtomatik açın. Pəncərəni bağlamaq endirməni dayandırmır.",
   "@@locale": "az",

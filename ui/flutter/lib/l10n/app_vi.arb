@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Không thể mở cửa sổ tiến trình tải xuống",
   "cancelDownload": "Hủy tải xuống",
+  "floatingDownloadBall": "Bóng tải xuống nổi",
   "downloadProgressWindow": "Cửa sổ tiến trình tải xuống",
   "downloadProgressWindowDescription": "Chỉ tự động mở cửa sổ tiến trình cho các lượt tải được bắt từ trình duyệt. Đóng cửa sổ không dừng tải xuống.",
   "@@locale": "vi",

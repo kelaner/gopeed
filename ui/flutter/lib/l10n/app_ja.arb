@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "ダウンロードの進捗ウィンドウを開けませんでした",
   "cancelDownload": "ダウンロードをキャンセル",
+  "floatingDownloadBall": "ダウンロード進捗フローティングボール",
   "downloadProgressWindow": "ダウンロード進捗ウィンドウ",
   "downloadProgressWindowDescription": "ブラウザーから取得したダウンロードのみ、進捗ウィンドウを自動的に開きます。閉じてもダウンロードは継続します。",
   "@@locale": "ja",

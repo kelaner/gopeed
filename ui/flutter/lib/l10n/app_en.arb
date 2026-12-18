@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Could not open the download progress window",
   "cancelDownload": "Cancel Download",
+  "floatingDownloadBall": "Floating download ball",
   "downloadProgressWindow": "Download progress window",
   "downloadProgressTitle": "Download progress",
   "downloadProgressWindowDescription": "Automatically open a progress window only for downloads captured from the browser. Closing it keeps the download running.",

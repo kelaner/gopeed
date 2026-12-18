@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Não foi possível abrir a janela de progresso do download",
   "cancelDownload": "Cancelar download",
+  "floatingDownloadBall": "Esfera flutuante de download",
   "downloadProgressWindow": "Janela de progresso do download",
   "downloadProgressWindowDescription": "Abrir automaticamente uma janela de progresso apenas para downloads capturados do navegador. Fechá-la não interrompe o download.",
   "@@locale": "pt",

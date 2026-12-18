@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "다운로드 진행 창을 열 수 없습니다",
   "cancelDownload": "다운로드 취소",
+  "floatingDownloadBall": "다운로드 플로팅 볼",
   "downloadProgressWindow": "다운로드 진행 창",
   "downloadProgressWindowDescription": "브라우저에서 가져온 다운로드에만 진행 창을 자동으로 엽니다. 창을 닫아도 다운로드는 계속됩니다.",
   "@@locale": "ko",

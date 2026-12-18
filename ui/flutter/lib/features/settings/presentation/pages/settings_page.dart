@@ -371,6 +371,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         ),
                       ),
                     ),
+                  if (Util.isWindows())
+                    SettingsItem(
+                      title: context.l10n.floatingDownloadBall,
+                      child: shad.Switch(
+                        key: const ValueKey('floating-download-ball-switch'),
+                        value: config.extra.floatingDownloadBall,
+                        onChanged: (value) => _mutateConfig((next) => next.extra.floatingDownloadBall = value),
+                      ),
+                    ),
                   if (Util.isDesktop())
                     SettingsItem(
                       title: context.l10n.downloadProgressWindow,

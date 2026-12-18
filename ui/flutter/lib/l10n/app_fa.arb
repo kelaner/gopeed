@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "پنجرهٔ پیشرفت دانلود باز نشد",
   "cancelDownload": "لغو دانلود",
+  "floatingDownloadBall": "گوی شناور دانلود",
   "downloadProgressWindow": "پنجرهٔ پیشرفت بارگیری",
   "downloadProgressWindowDescription": "پنجرهٔ پیشرفت فقط برای بارگیری‌های دریافت‌شده از مرورگر به‌طور خودکار باز شود. بستن آن بارگیری را متوقف نمی‌کند.",
   "@@locale": "fa",

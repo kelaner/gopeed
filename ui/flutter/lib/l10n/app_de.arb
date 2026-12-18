@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "Das Fenster für den Downloadfortschritt konnte nicht geöffnet werden",
   "cancelDownload": "Download abbrechen",
+  "floatingDownloadBall": "Schwebende Download-Kugel",
   "downloadProgressWindow": "Download-Fortschrittsfenster",
   "downloadProgressWindowDescription": "Nur für vom Browser erfasste Downloads automatisch ein Fortschrittsfenster öffnen. Der Download läuft nach dem Schließen weiter.",
   "@@locale": "de",

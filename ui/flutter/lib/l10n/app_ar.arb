@@ -1,6 +1,7 @@
 {
   "unableOpenDownloadProgressWindow": "تعذّر فتح نافذة تقدم التنزيل",
   "cancelDownload": "إلغاء التنزيل",
+  "floatingDownloadBall": "كرة تقدم التنزيل العائمة",
   "downloadProgressWindow": "نافذة تقدم التنزيل",
   "downloadProgressWindowDescription": "فتح نافذة تقدم تلقائيًا للتنزيلات الملتقطة من المتصفح فقط. يستمر التنزيل عند إغلاقها.",
   "@@locale": "ar",
