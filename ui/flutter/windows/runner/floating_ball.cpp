@@ -12,6 +12,8 @@
 
 namespace {
 using namespace Gdiplus;
+constexpr int kDiameterDip = 90;
+constexpr float kArtworkSize = 112.f;
 constexpr wchar_t kClass[] = L"GopeedFloatingBall";
 constexpr wchar_t kKey[] = L"Software\\Gopeed\\FloatingBall";
 
@@ -75,12 +77,12 @@ void Paint(Graphics& g, float level, float phase, int percent, const wchar_t* ra
     Pen crest(Color(130, 181, 251, 255), .85f);
     if (level > .01f && level < .99f) g.DrawPath(&crest, &wave);
   }
-  LinearGradientBrush light(PointF(0, 3), PointF(5, 43), Color(200, 255, 255, 255), Color(0, 210, 245, 255));
+  LinearGradientBrush light(PointF(0, 3), PointF(5, 43), Color(158, 255, 255, 255), Color(0, 210, 245, 255));
   GraphicsPath reflection;
   reflection.AddBezier(10, 42, 18, 7, 58, -8, 88, 17);
   reflection.AddBezier(88, 17, 110, 41, 49, 14, 10, 42);
   g.FillPath(&light, &reflection);
-  SolidBrush white(Color(240, 255, 255, 255));
+  SolidBrush white(Color(190, 255, 255, 255));
   auto state = g.Save();
   g.TranslateTransform(32, 16);
   g.RotateTransform(-31.f);
@@ -95,14 +97,31 @@ void Paint(Graphics& g, float level, float phase, int percent, const wchar_t* ra
   caustic.SetSurroundColors(&clear, &count);
   g.FillPath(&caustic, &glow);
   g.ResetClip();
-  Pen edge(Color(180, 212, 247, 255), 1.4f), bevel(Color(70, 160, 229, 255), 3.f);
-  g.DrawEllipse(&bevel, 3, 3, 106, 106);
-  g.DrawEllipse(&edge, 1, 1, 110, 110);
+  Pen edge(Color(108, 212, 247, 255), 1.2f), bevel(Color(60, 160, 229, 255), 5.f);
+  g.DrawEllipse(&bevel, 2, 2, 108, 108);
   g.DrawArc(&edge, 7, 7, 98, 98, 24, 54);
   g.DrawArc(&edge, 6, 6, 100, 100, 296, 42);
   std::wstring title = percent < 0 ? L"\u2014" : std::to_wstring(percent) + L"%";
   Label(g, title.c_str(), 26, 31.4f);
   Label(g, rate, 65, 12.6f);
+}
+
+// Fade the outer 7% of the radius. Layered windows require premultiplied BGRA.
+void FeatherRim(BYTE* pixels, int size) {
+  const float radius = size * .5f;
+  const float inner = radius * .93f;
+  for (int y = 0; y < size; ++y) {
+    const float dy = y + .5f - radius;
+    for (int x = 0; x < size; ++x) {
+      const float dx = x + .5f - radius;
+      const float squared = dx * dx + dy * dy;
+      if (squared <= inner * inner) continue;
+      const float t = std::max(0.f, (radius - std::sqrt(squared)) / (radius - inner));
+      const float opacity = t * t * (3 - 2 * t);
+      BYTE* pixel = pixels + (y * size + x) * 4;
+      for (int i = 0; i < 4; ++i) pixel[i] = static_cast<BYTE>(pixel[i] * opacity + .5f);
+    }
+  }
 }
 
 // One unowned popup so minimizing the Flutter runner cannot hide it.
@@ -159,7 +178,7 @@ class Ball {
     if (RegGetValue(HKEY_CURRENT_USER, kKey, L"Position", RRF_RT_REG_BINARY,
                     nullptr, &saved, &bytes) == ERROR_SUCCESS && bytes == sizeof(saved)) pos = saved;
     window_ = CreateWindowEx(WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-        kClass, L"Gopeed", WS_POPUP, pos.x, pos.y, 112, 112, nullptr, nullptr, wc.hInstance, nullptr);
+        kClass, L"Gopeed", WS_POPUP, pos.x, pos.y, kDiameterDip, kDiameterDip, nullptr, nullptr, wc.hInstance, nullptr);
     if (!window_) return false;
     SetWindowLongPtr(window_, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
     tip_ = CreateWindowEx(WS_EX_TOPMOST, TOOLTIPS_CLASS, nullptr, WS_POPUP | TTS_ALWAYSTIP | TTS_NOPREFIX,
@@ -180,7 +199,7 @@ class Ball {
     info.cbSize = sizeof(info);
     if (!GetMonitorInfo(MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST), &info)) return;
     auto a = info.rcWork;
-    int size = MulDiv(112, GetDpiForWindow(window_), 96);
+    int size = MulDiv(kDiameterDip, GetDpiForWindow(window_), 96);
     SetWindowPos(window_, HWND_TOPMOST,
         std::clamp(r.left, a.left, std::max(a.left, a.right - size)),
         std::clamp(r.top, a.top, std::max(a.top, a.bottom - size)), size, size, SWP_NOACTIVATE);
@@ -205,10 +224,11 @@ class Ball {
         Bitmap bitmap(size, size, size * 4, PixelFormat32bppPARGB, static_cast<BYTE*>(pixels));
         Graphics g(&bitmap);
         g.Clear(Color(0, 0, 0, 0));
-        g.ScaleTransform(size / 112.f, size / 112.f);
+        g.ScaleTransform(size / kArtworkSize, size / kArtworkSize);
         level_ += .18f * (Target() - level_);
         Paint(g, level_, static_cast<float>(GetTickCount64() % 10000000) * .0014f, percent_, rate_.c_str());
       }
+      FeatherRim(static_cast<BYTE*>(pixels), size);
       auto old = SelectObject(dc, image);
       POINT src{}, dst{r.left, r.top};
       SIZE extent{size, size};

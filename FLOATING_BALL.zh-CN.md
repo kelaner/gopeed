@@ -13,7 +13,7 @@
 
 - 仅汇总正在下载的非等待任务。分组按成员计算，速度只累加正值，进度为已下载字节总数除以总大小。任务增减时百分比可能回退。
 - 存在未知大小或已超出预计大小的任务时显示横线和中间水位。运行中最高显示 99%。只有上次活跃任务全部明确完成才显示 100%，约 2.7 秒后隐藏。暂停、取消、失败或关闭设置时隐藏。任务刷新周期约一秒，极短下载可能在两次采样之间完成。
-- 使用 Windows 分层窗口和 GDI+，直径 112 逻辑像素，约 30 帧每秒。隐藏时停止绘制定时器。原生渲染与浏览器原型的字体和折射效果可能略有不同。
+- 使用 Windows 分层窗口和 GDI+，直径 90 逻辑像素，外缘渐隐，约 30 帧每秒。隐藏时停止绘制定时器。原生渲染与浏览器原型的字体和折射效果可能略有不同。
 - 官方更新可能覆盖定制功能。请通过个人 Fork 获取后续定制版本，升级前备份数据。
 
 ## 从源码构建
@@ -21,7 +21,7 @@
 准备 Flutter 3.41.6、Go 1.27.4、x64 MinGW 兼容编译器、NuGet、Visual Studio 2022 C++ 构建工具（含 ATL、CMake）和 Windows SDK。Flutter 插件需要符号链接权限，或在生成插件目录中建立对应的目录联接。在仓库根目录执行以下命令。
 
 ```powershell
-go build -tags nosqlite -ldflags="-w -s -X github.com/GopeedLab/gopeed/pkg/base.Version=2.0.0-custom.1" -buildmode=c-shared -o ui/flutter/windows/libgopeed.dll github.com/GopeedLab/gopeed/bind/desktop
+go build -tags nosqlite -ldflags="-w -s -X github.com/GopeedLab/gopeed/pkg/base.Version=2.0.0-custom.2" -buildmode=c-shared -o ui/flutter/windows/libgopeed.dll github.com/GopeedLab/gopeed/bind/desktop
 go build -ldflags="-w -s" -o ui/flutter/assets/exec/host.exe github.com/GopeedLab/gopeed/cmd/host
 go build -ldflags="-w -s" -o ui/flutter/assets/exec/updater.exe github.com/GopeedLab/gopeed/cmd/updater
 Set-Location ui/flutter
